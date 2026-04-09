@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Démo de Laudes | L'Excellence Digitale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Open+Sans:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #007aff; /* Bleu Apple */
+            --dark-bg: #1d1d1f;
+            --light-bg: #f5f5f7;
+            --text-main: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent-green: #00a859;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION (Effet Verre Dépoli) --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: -0.5px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: #fff;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(180deg, #1d1d1f 0%, #434344 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 35px;
+        }
+
+        .btn-apple {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 980px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-apple:hover {
+            opacity: 0.85;
+            transform: scale(1.02);
+        }
+
+        /* --- STATS SECTION (Arguments Impactants) --- */
+        .stats-section {
+            padding: 100px 5%;
+            background: var(--light-bg);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 50px 30px;
+            border-radius: 30px;
+            text-align: center;
+            transition: transform 0.5s ease;
+        }
+
+        .stat-card:hover { transform: translateY(-10px); }
+
+        .stat-card h2 {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-card.green h2 { color: var(--accent-green); }
+
+        .stat-card p {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-card span { color: var(--text-secondary); }
+
+        /* --- PRODUITS (Grille Élégante) --- */
+        .products { padding: 100px 5%; background: white; }
+        .products h2 { text-align: center; font-size: 2.5rem; margin-bottom: 50px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--light-bg);
+            border-radius: 25px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card:hover { background: #e8e8ed; }
+
+        /* --- FOOTER / PROUVE --- */
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            padding: 80px 5% 40px;
+            text-align: center;
+        }
+
+        .owner-badge {
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 30px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .owner-badge h3 { color: var(--primary-color); margin-bottom: 10px; }
+
+        .contact-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+            margin-top: 15px;
+        }
+
+        /* ANIMATIONS */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .stat-card h2 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Laudes / Digital</div>
+        <a href="tel:+2290196951983" class="btn-apple" style="padding: 8px 20px; font-size: 0.9rem;">Appeler</a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1 class="reveal">L'évolution sera fulgurante.</h1>
+            <p class="reveal">Ne vendez plus simplement des produits. Créez une expérience que vos clients béninois n'oublieront jamais.</p>
+            <a href="#stats" class="btn-apple reveal">Découvrir pourquoi</a>
+        </section>
+
+        <section id="stats" class="stats-section">
+            <div class="stat-card reveal">
+                <h2>+43%</h2>
+                <p>de Rétention Client</p>
+                <span>Un design pro force le respect et fidélise instantanément.</span>
+            </div>
+            <div class="stat-card green reveal">
+                <h2>x2</h2>
+                <p>Force de Clic</p>
+                <span>Vos liens deviennent irrésistibles. Votre image change de dimension.</span>
+            </div>
+        </section>
+
+        <section class="products">
+            <h2 class="reveal">Votre futur catalogue</h2>
+            <div class="grid">
+                <div class="card reveal">
+                    <div style="height:200px; background:#ddd; border-radius:15px; margin-bottom:15px; display:flex; align-items:center; justify-content:center;">Photo Produit 1</div>
+                    <h3>Article Premium</h3>
+                    <p style="color:var(--text-secondary); margin:10px 0;">La qualité à portée de clic.</p>
+                    <button onclick="order('Article Premium')" class="btn-apple" style="width:100%; font-size:0.9rem;">Commander sur WhatsApp</button>
+                </div>
+                <div class="card reveal">
+                    <div style="height:200px; background:#ddd; border-radius:15px; margin-bottom:15px; display:flex; align-items:center; justify-content:center;">Photo Produit 2</div>
+                    <h3>Électronique Pro</h3>
+                    <p style="color:var(--text-secondary); margin:10px 0;">L'innovation au meilleur prix.</p>
+                    <button onclick="order('Électronique Pro')" class="btn-apple" style="width:100%; font-size:0.9rem;">Commander sur WhatsApp</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="owner-badge reveal">
+            <h3>Conçu par Laudes Massamba</h3>
+            <p>Expert en Performance Web & Expérience Utilisateur</p>
+            <p>Disponible pour transformer votre business les 3 prochains mois.</p>
+            <a href="https://wa.me/2290196951983" class="contact-btn">01 96 95 19 83</a>
+        </div>
+        <p style="opacity: 0.4; font-size: 0.8rem;">&copy; 2026 Laudes Digital Studio. Cotonou, Bénin.</p>
+    </footer>
+
+    <script>
+        // Animation au défilement (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Fonction de commande WhatsApp
+        function order(name) {
+            const phone = "2290196951983";
+            const msg = encodeURIComponent(`Bonjour Laudes, j'ai vu votre démo style Apple et je veux la même chose pour mon produit : ${name}`);
+            window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
